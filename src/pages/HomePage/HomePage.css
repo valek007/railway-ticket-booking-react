@@ -1,0 +1,79 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 450px;
+  margin: 60px auto;
+  font-family: Arial, sans-serif;
+}
+
+/* 🔥 CENTRADO HEADER */
+.header {
+  text-align: center;
+}
+
+.header h1 {
+  margin: 0;
+}
+
+.header p {
+  margin: 0;
+  color: gray;
+}
+
+/* TOP ROW */
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* TRIP TYPE */
+.tripType {
+  display: flex;
+  gap: 10px;
+}
+
+/* PASSENGERS */
+.passengers {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.passengers button {
+  width: 28px;
+  height: 28px;
+  border: none;
+  background: black;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* ROWS */
+.row {
+  display: flex;
+  gap: 10px;
+}
+
+input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+/* BUTTON */
+button {
+  padding: 12px;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  opacity: 0.85;
+}

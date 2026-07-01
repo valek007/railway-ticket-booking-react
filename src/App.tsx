@@ -1,5 +1,7 @@
+import AppRouter from "./router/AppRouter";
+
 function App() {
-  return <h1>Railway Ticket Booking</h1>;
+  return <AppRouter />;
 }
 
 export default App;
