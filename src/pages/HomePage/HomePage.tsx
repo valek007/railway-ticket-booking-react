@@ -1,42 +1,82 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+
 import "./HomePage.css";
 
-const stations = [
-  "New Delhi",
-  "Mumbai Central",
-  "Chennai Central",
-  "Kolkata Howrah",
-  "Bengaluru City Junction",
-];
+import { indianRailwayStations } from "../../data/stations";
+import { useBooking } from "../../context/BookingContext";
 
 export default function HomePage() {
   const navigate = useNavigate();
+  const { setBooking } = useBooking();
 
   const [tripType, setTripType] = useState<"oneway" | "round">("oneway");
   const [passengers, setPassengers] = useState(1);
 
   const [departure, setDeparture] = useState("");
   const [arrival, setArrival] = useState("");
+
   const [departureDate, setDepartureDate] = useState("");
   const [returnDate, setReturnDate] = useState("");
 
   const handleSubmit = () => {
-    navigate("/search-results", {
-      state: {
-        tripType,
-        passengers,
-        departure,
-        arrival,
-        departureDate,
-        returnDate,
-      },
+    const departureStation = indianRailwayStations.find(
+      (station) => station.name === departure
+    );
+
+    const arrivalStation = indianRailwayStations.find(
+      (station) => station.name === arrival
+    );
+
+    if (!departureStation || !arrivalStation) {
+      alert("Please select valid railway stations.");
+      return;
+    }
+
+    if (departureStation.code === arrivalStation.code) {
+      alert("Departure and arrival stations must be different.");
+      return;
+    }
+
+    if (!departureDate) {
+      alert("Please select a departure date.");
+      return;
+    }
+
+    if (tripType === "round" && !returnDate) {
+      alert("Please select a return date.");
+      return;
+    }
+
+    setBooking({
+      tripType,
+      passengers,
+
+      departureStation,
+      arrivalStation,
+
+      departureDate,
+      returnDate: tripType === "round" ? returnDate : undefined,
+
+      selectedTrain: undefined,
+      selectedRailcar: undefined,
+
+      passengerData: [],
+      food: [],
+
+      promoCode: undefined,
+      discount: 0,
+
+      extraBaggage: false,
+
+      payment: undefined,
     });
+
+    navigate("/search-results");
   };
 
   return (
     <div className="home">
-
       {/* HEADER */}
       <div className="header">
         <h1>Let's find that ticket</h1>
@@ -45,8 +85,6 @@ export default function HomePage() {
 
       {/* TOP CONTROLS */}
       <div className="topRow">
-
-        {/* TRIP TYPE */}
         <div className="tripType">
           <label>
             <input
@@ -67,23 +105,28 @@ export default function HomePage() {
           </label>
         </div>
 
-        {/* PASSENGERS */}
         <div className="passengers">
           <span>👤</span>
 
-          <button onClick={() => setPassengers((p) => Math.max(1, p - 1))}>
-            -
+          <button
+            type="button"
+            onClick={() => setPassengers((p) => Math.max(1, p - 1))}
+          >
+            −
           </button>
 
           <span>{passengers}</span>
 
-          <button onClick={() => setPassengers((p) => p + 1)}>
+          <button
+            type="button"
+            onClick={() => setPassengers((p) => p + 1)}
+          >
             +
           </button>
         </div>
       </div>
 
-      {/* Fila 1 */}
+      {/* STATIONS */}
       <div className="row">
         <input
           type="text"
@@ -103,12 +146,12 @@ export default function HomePage() {
       </div>
 
       <datalist id="stations">
-        {stations.map((s) => (
-          <option key={s} value={s} />
+        {indianRailwayStations.map((station) => (
+          <option key={station.code} value={station.name} />
         ))}
       </datalist>
 
-      {/* Fila 2 */}
+      {/* DATES */}
       <div className="row">
         <input
           type="date"

@@ -2,9 +2,9 @@
 
 ## 📖 Project Overview
 
-Railway Ticket Booking is a React and TypeScript web application that simulates a modern train ticket booking system. Users can search for trains, select a journey, choose trip type, manage passengers, review booking details, complete payment, and receive a final confirmation.
+Railway Ticket Booking is a React + TypeScript web application that simulates a modern railway reservation system. Users can search for available trains, choose a travel class, review their booking, add optional services, complete payment, and receive a booking confirmation.
 
-The project is being developed as a structured front-end application using a scalable architecture based on React best practices.
+The application follows a scalable architecture using reusable components, Context API for state management, and TypeScript for type safety.
 
 ---
 
@@ -14,38 +14,36 @@ The project is being developed as a structured front-end application using a sca
 - TypeScript
 - Vite
 - React Router
-- Context API (planned)
-- Sass
+- Context API
+- Sass (SCSS)
 - ESLint
 
 ---
 
 ## 🚀 Current Progress
 
-The project has the initial setup and first UI implementation completed:
+### Project Setup
 
-- ✅ React + TypeScript project created using Vite
-- ✅ ESLint configured for code quality
-- ✅ React Router installed and basic routing structure created
-- ✅ Sass configured for styling
-- ✅ Project folder architecture organized
-- ✅ Home Page UI implemented:
-  - Trip type selector (One Way / Round Trip)
-  - Passenger counter (+ / -)
-  - Departure and Arrival inputs with station dropdown
-  - Departure and return date pickers
-  - Navigation to Search Results page
+- ✅ React + TypeScript project created with Vite
+- ✅ ESLint configured
+- ✅ React Router implemented
+- ✅ Sass configured
+- ✅ Scalable folder structure
 
----
+### Features Implemented
 
-## 🧱 Current Features
-
-### Home Page
-- Trip type selection (One Way / Round Trip)
-- Passenger counter with increment/decrement
-- Station selection for Departure and Arrival
-- Date selection for trip planning
-- Navigation button: **"Ticket, Please!"**
+- ✅ Home page
+  - Trip type selection
+  - Passenger counter
+  - Station autocomplete
+  - Departure & return dates
+- ✅ Booking Context
+- ✅ Centralized TypeScript models
+- ✅ Railway stations dataset
+- ✅ Train dataset with multiple routes
+- ✅ Railcars (1A, 2A and 3A)
+- ✅ Search Results page
+- ✅ Train filtering based on selected stations
 
 ---
 
@@ -66,7 +64,22 @@ src/
 │   ├── PaymentPage/
 │   └── SuccessPage/
 ├── router/
+├── styles/
 ├── types/
 ├── utils/
 ├── App.tsx
 └── main.tsx
+```
+
+---
+
+## 🚧 Next Steps
+
+- Review Booking page
+- Food selection
+- Promo code support
+- Extra Bagagge
+- Passenger information form
+- Payment page
+- Booking confirmation page
+- Responsive design
