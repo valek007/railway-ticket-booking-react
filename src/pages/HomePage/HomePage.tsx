@@ -21,11 +21,13 @@ export default function HomePage() {
 
   const handleSubmit = () => {
     const departureStation = indianRailwayStations.find(
-      (station) => station.name === departure
+      (station) =>
+        station.name.toLowerCase() === departure.trim().toLowerCase()
     );
 
     const arrivalStation = indianRailwayStations.find(
-      (station) => station.name === arrival
+      (station) =>
+        station.name.toLowerCase() === arrival.trim().toLowerCase()
     );
 
     if (!departureStation || !arrivalStation) {
@@ -61,13 +63,17 @@ export default function HomePage() {
       selectedTrain: undefined,
       selectedRailcar: undefined,
 
-      passengerData: [],
-      food: [],
+      passengerData: Array.from({ length: passengers }, (_, index) => ({
+        id: index + 1,
+        name: "",
+        email: "",
+        phone: "",
+        meal: undefined,
+        extraBaggage: false,
+      })),
 
       promoCode: undefined,
       discount: 0,
-
-      extraBaggage: false,
 
       payment: undefined,
     });

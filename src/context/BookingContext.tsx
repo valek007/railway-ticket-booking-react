@@ -20,10 +20,8 @@ export function BookingProvider({ children }: { children: ReactNode }) {
     selectedTrain: undefined,
     selectedRailcar: undefined,
     passengerData: [],
-    food: [],
     promoCode: undefined,
     discount: 0,
-    extraBaggage: false,
     payment: undefined,
   });
 

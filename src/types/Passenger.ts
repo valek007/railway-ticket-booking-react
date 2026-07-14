@@ -1,7 +1,10 @@
+import type { Food } from "./Food";
+
 export interface Passenger {
   id: number;
-  firstName: string;
-  lastName: string;
+  name: string;
   email: string;
   phone: string;
+  meal?: Food;
+  extraBaggage: boolean;
 }

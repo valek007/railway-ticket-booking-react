@@ -15,7 +15,7 @@ const createRailcars = (
     tariff: "1A",
     availableSeats: first,
     reservedSeats: 20 - first,
-    price: 120,
+    price: 1200,
   },
   {
     id: 2,
@@ -23,7 +23,7 @@ const createRailcars = (
     tariff: "2A",
     availableSeats: second,
     reservedSeats: 48 - second,
-    price: 80,
+    price: 800,
   },
   {
     id: 3,
@@ -31,7 +31,7 @@ const createRailcars = (
     tariff: "3A",
     availableSeats: third,
     reservedSeats: 72 - third,
-    price: 45,
+    price: 450,
   },
 ];
 

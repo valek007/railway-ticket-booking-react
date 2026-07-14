@@ -102,7 +102,7 @@ export default function SearchResultsPage() {
                   <h3>{railcar.tariff}</h3>
 
                   <p className="price">
-                    €{railcar.price}
+                    ₹{railcar.price}
                   </p>
 
                   <p>

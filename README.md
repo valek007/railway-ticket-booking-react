@@ -2,9 +2,11 @@
 
 ## 📖 Project Overview
 
-Railway Ticket Booking is a React + TypeScript web application that simulates a modern railway reservation system. Users can search for available trains, choose a travel class, review their booking, add optional services, complete payment, and receive a booking confirmation.
+Railway Ticket Booking is a React + TypeScript web application that simulates a modern railway reservation system in India.
 
-The application follows a scalable architecture using reusable components, Context API for state management, and TypeScript for type safety.
+Users can search for available trains, select a railcar class, review their booking, enter passenger information, add meals and extra baggage, apply promotional codes, complete payment, and finally receive a booking confirmation.
+
+The application follows a scalable architecture based on reusable React components, Context API for global state management, SCSS modules for styling, and TypeScript for complete type safety.
 
 ---
 
@@ -22,28 +24,58 @@ The application follows a scalable architecture using reusable components, Conte
 
 ## 🚀 Current Progress
 
-### Project Setup
+### ✅ Project Setup
 
-- ✅ React + TypeScript project created with Vite
-- ✅ ESLint configured
-- ✅ React Router implemented
-- ✅ Sass configured
-- ✅ Scalable folder structure
+- React + TypeScript project created with Vite
+- ESLint configured
+- React Router implemented
+- Sass configured
+- Scalable folder architecture
 
-### Features Implemented
+---
 
-- ✅ Home page
-  - Trip type selection
-  - Passenger counter
-  - Station autocomplete
-  - Departure & return dates
-- ✅ Booking Context
-- ✅ Centralized TypeScript models
-- ✅ Railway stations dataset
-- ✅ Train dataset with multiple routes
-- ✅ Railcars (1A, 2A and 3A)
-- ✅ Search Results page
-- ✅ Train filtering based on selected stations
+## ✅ Data Layer
+
+- Railway stations dataset
+- Train dataset
+- Railcar dataset (1A / 2A / 3A)
+- Meals dataset
+- Centralized TypeScript models
+
+---
+
+## ✅ Booking Flow
+
+### Home Page
+
+- Trip type selection
+- Passenger counter
+- Railway station autocomplete
+- Departure & return date selection
+- Validation before searching
+- Booking Context initialization
+
+### Search Results
+
+- Route filtering
+- Multiple trains per route
+- Available railcars
+- Railcar selection
+- Seat availability validation
+- Price per class
+- Booking summary
+
+### Review Booking
+
+- Booking summary
+- Passenger cards generated dynamically
+- Passenger information form
+- Meal selection per passenger
+- Extra baggage per passenger
+- Promo code section
+- Automatic bill calculation
+- Taxes calculation
+- Discount support
 
 ---
 
@@ -56,30 +88,74 @@ src/
 ├── components/
 ├── context/
 ├── data/
-├── hooks/
+│   ├── foods.ts
+│   ├── stations.ts
+│   └── trains.ts
+│
 ├── pages/
 │   ├── HomePage/
 │   ├── SearchResultsPage/
 │   ├── ReviewBookingPage/
+│   │   └── components/
+│   │       ├── BillDetails
+│   │       ├── BookingSummary
+│   │       ├── PassengerCard
+│   │       └── PromoCode
+│   │
 │   ├── PaymentPage/
 │   └── SuccessPage/
+│
 ├── router/
 ├── styles/
 ├── types/
 ├── utils/
+│
 ├── App.tsx
 └── main.tsx
 ```
 
 ---
 
+## 🗂️ TypeScript Models
+
+The application uses strongly typed models for all business entities.
+
+- Booking
+- Passenger
+- Payment
+- Train
+- Railcar
+- Station
+- Food
+
+---
+
 ## 🚧 Next Steps
 
-- Review Booking page
-- Food selection
-- Promo code support
-- Extra Bagagge
-- Passenger information form
 - Payment page
+- Payment validation
 - Booking confirmation page
-- Responsive design
+- Booking success summary
+- Responsive layout improvements
+- Mobile optimization
+- UI polish and animations
+
+---
+
+## 📌 Current Application Flow
+
+```
+Home Page
+      │
+      ▼
+Search Results
+      │
+      ▼
+Review Booking
+      │
+      ▼
+Payment
+      │
+      ▼
+Success
+```
