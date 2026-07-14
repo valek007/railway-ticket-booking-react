@@ -6,7 +6,7 @@ Railway Ticket Booking is a React + TypeScript web application that simulates a 
 
 Users can search for available trains, select a railcar class, review their booking, enter passenger information, add meals and extra baggage, apply promotional codes, complete payment, and finally receive a booking confirmation.
 
-The application follows a scalable architecture based on reusable React components, Context API for global state management, SCSS modules for styling, and TypeScript for complete type safety.
+The application follows a scalable architecture based on reusable React components, Context API for global state management, SCSS for styling, and TypeScript for complete type safety.
 
 ---
 
@@ -22,9 +22,9 @@ The application follows a scalable architecture based on reusable React componen
 
 ---
 
-## 🚀 Current Progress
+# 🚀 Current Progress
 
-### ✅ Project Setup
+## ✅ Project Setup
 
 - React + TypeScript project created with Vite
 - ESLint configured
@@ -46,36 +46,57 @@ The application follows a scalable architecture based on reusable React componen
 
 ## ✅ Booking Flow
 
-### Home Page
+### 🏠 Home Page
 
 - Trip type selection
 - Passenger counter
 - Railway station autocomplete
 - Departure & return date selection
-- Validation before searching
+- Form validation
 - Booking Context initialization
 
-### Search Results
+---
+
+### 🚆 Search Results
 
 - Route filtering
 - Multiple trains per route
 - Available railcars
 - Railcar selection
 - Seat availability validation
-- Price per class
-- Booking summary
+- Dynamic pricing
+- Journey summary
 
-### Review Booking
+---
+
+### 📝 Review Booking
 
 - Booking summary
-- Passenger cards generated dynamically
+- Dynamic passenger cards
 - Passenger information form
+- Email & phone validation
 - Meal selection per passenger
 - Extra baggage per passenger
-- Promo code section
+- Promo code support
 - Automatic bill calculation
 - Taxes calculation
-- Discount support
+- Discount calculation
+
+---
+
+### 💳 Payment
+
+- Booking summary
+- Passenger summary
+- Card payment form
+- Card number auto formatting (XXXX XXXX XXXX XXXX)
+- Expiry date auto formatting (MM/YY)
+- CVV validation
+- Price summary
+- Total calculation
+- Payment validation
+- Booking stored in Context
+- Navigation to Success Page
 
 ---
 
@@ -103,6 +124,12 @@ src/
 │   │       └── PromoCode
 │   │
 │   ├── PaymentPage/
+│   │   └── components/
+│   │       ├── BookingSummary
+│   │       ├── PassengerSummary
+│   │       ├── PaymentForm
+│   │       └── PriceSummary
+│   │
 │   └── SuccessPage/
 │
 ├── router/
@@ -132,19 +159,18 @@ The application uses strongly typed models for all business entities.
 
 ## 🚧 Next Steps
 
-- Payment page
-- Payment validation
-- Booking confirmation page
-- Booking success summary
-- Responsive layout improvements
+- Success Page
+- Booking confirmation summary
+- Booking reference number
+- Responsive design improvements
 - Mobile optimization
-- UI polish and animations
+- UI polish & animations
 
 ---
 
 ## 📌 Current Application Flow
 
-```
+```text
 Home Page
       │
       ▼

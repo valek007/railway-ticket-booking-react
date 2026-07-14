@@ -1,0 +1,51 @@
+.payment-page {
+    max-width: 1400px;
+    margin: 40px auto;
+    padding: 30px;
+}
+
+.payment-page h1 {
+    margin-bottom: 35px;
+    text-align: center;
+    font-size: 40px;
+    color: #0f172a;
+}
+
+.payment-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.left-column,
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.pay-button {
+    margin-top: 10px;
+    padding: 18px;
+    border: none;
+    border-radius: 10px;
+    background: #1976d2;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+
+}
+
+.pay-button:hover {
+    background: #1565c0;
+}
+
+@media (max-width: 950px) {
+
+    .payment-layout {
+        grid-template-columns: 1fr;
+    }
+}

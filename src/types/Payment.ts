@@ -1,8 +1,10 @@
 export interface Payment {
-  method: "card" | "paypal";
-  cardHolder?: string;
-  cardNumber?: string;
-  expiryDate?: string;
-  cvv?: string;
+  method: "card";
+
+  cardHolder: string;
+  cardNumber: string;
+  expiryDate: string;
+  cvv: string;
+
   paid: boolean;
 }

@@ -36,6 +36,18 @@ export default function PassengerCard({
   });
 };
 
+  const formatPhone = (value: string) => {
+    return value
+      .replace(/\D/g, "") // solo números
+      .slice(0, 10); // máximo 10 dígitos
+  };
+
+  const formatEmail = (value: string) => {
+    return value
+      .replace(/\s/g, "") // elimina espacios
+      .toLowerCase();
+  };
+
   return (
     <section className="passenger-card">
       <h2>Passenger {passenger.id}</h2>
@@ -52,20 +64,26 @@ export default function PassengerCard({
         />
 
         <input
-          type="email"
-          placeholder="Email"
-          value={passenger.email}
-          onChange={(e) =>
-            updatePassenger("email", e.target.value)
-          }
+           type="email"
+            placeholder="Email"
+            value={passenger.email}
+            onChange={(e) =>
+              updatePassenger(
+                "email",
+                formatEmail(e.target.value)
+              )
+            }
         />
 
         <input
-          type="tel"
-          placeholder="Phone"
-          value={passenger.phone}
-          onChange={(e) =>
-            updatePassenger("phone", e.target.value)
+           type="tel"
+            placeholder="Phone"
+            value={passenger.phone}
+            onChange={(e) =>
+              updatePassenger(
+                "phone",
+                formatPhone(e.target.value)
+              )
           }
         />
 

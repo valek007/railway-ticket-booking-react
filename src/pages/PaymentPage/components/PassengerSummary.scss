@@ -1,0 +1,21 @@
+.passenger-summary{
+    background:white;
+    padding:20px;
+    border-radius:12px;
+    margin-top:20px;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+
+}
+
+.passenger-row{
+    display:flex;
+    justify-content:space-between;
+    padding:15px 0;
+    border-bottom:1px solid #eee;
+
+}
+
+.passenger-row:last-child{
+    border-bottom:none;
+
+}
