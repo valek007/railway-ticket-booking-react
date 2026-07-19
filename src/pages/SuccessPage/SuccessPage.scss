@@ -1,0 +1,35 @@
+.success-page {
+  max-width: 1300px;
+  margin: 40px auto;
+  padding: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.success-grid {
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 30px;
+  align-items: start;
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.right-column {
+  display: flex;
+}
+
+@media (max-width: 950px) {
+  .success-grid {
+    grid-template-columns: 1fr;
+  }
+  .right-column {
+    justify-content: center;
+  }
+}

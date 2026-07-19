@@ -1,0 +1,23 @@
+.fare-summary{
+    background:white;
+    padding:30px;
+    margin-top:25px;
+    border-radius:12px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.fare-summary div{
+    display:flex;
+    justify-content:space-between;
+    margin:12px 0;
+}
+
+.discount{
+    color:#d32f2f;
+}
+
+.total{
+    font-size:22px;
+    font-weight:bold;
+    color:#1976d2;
+}

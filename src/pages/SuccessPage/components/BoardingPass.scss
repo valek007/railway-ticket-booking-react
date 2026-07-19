@@ -1,0 +1,24 @@
+.boarding-pass{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    margin-top:25px;
+    box-shadow:0 2px 10px rgba(0,0,0,.08);
+}
+
+.ticket{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin:30px 0;
+}
+
+.ticket h3{
+    margin-top:5px;
+}
+
+.details{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:20px;
+}
